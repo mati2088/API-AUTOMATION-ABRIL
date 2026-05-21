@@ -10,7 +10,7 @@ export class AutenticacionService{
 
     constructor(request:APIRequestContext){
         this.request=request;
-        this.baseURL="https://homebanking-demo.onrender.com"
+        this.baseURL=process.env.baseURL!
     }
 
     async iniciarSesion(username:string,password:string):Promise<APIResponse>{

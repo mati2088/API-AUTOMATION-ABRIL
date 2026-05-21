@@ -1,6 +1,6 @@
 import {test,APIRequestContext,expect} from "@playwright/test"
 import { AutenticacionService } from "../services/AutenticacionService"
-
+import {usuariosValidos} from "../data/usuariosValidos.json"
 
 
 
@@ -12,7 +12,7 @@ let request:APIRequestContext
     test('Realizar Login Exitoso', async({request})=>{
         let login = new AutenticacionService(request);
 
-        const responseLogin = await login.iniciarSesion('julian9','julian123');
+        const responseLogin = await login.iniciarSesion(usuariosValidos.username,usuariosValidos.password);
 
         expect(responseLogin.status()).toBe(200);
 
